@@ -1,6 +1,6 @@
 # ci-dynamic-tensor-twin
 
-**Stiff dynamic tensor model of critical-infrastructure cyber-resilience: diagonally implicit integration and parallel scenario ensembles** — companion code of the paper by I. Dorohyi et al. (in preparation).
+**Stiff dynamic tensor model of critical infrastructure cyber-resilience with diagonally implicit integration and parallel scenario ensembles** — companion code of the paper by I. Dorohyi (in preparation).
 
 Code for the D1 experiments (E1–E6): a coupled power-grid / cyber-compromise / resilience-tensor model on
 the IEEE 39-bus system (+ water SCADA), own SDIRK/ESDIRK integrators with Newton and Jacobian-free
@@ -93,8 +93,8 @@ $PY experiments/write_parameters.py               # docs/parameters.md
 ## Citation
 
 If you use this code, please cite the paper (full reference to be added on publication):
-I. Dorohyi et al., "Stiff dynamic tensor model of critical-infrastructure cyber-resilience with diagonally
-implicit integration and parallel scenario ensembles", manuscript in preparation, 2026.
+I. Dorohyi, "Stiff dynamic tensor model of critical infrastructure cyber-resilience with diagonally implicit
+integration and parallel scenario ensembles", manuscript in preparation, 2026.
 
 ## License
 
@@ -104,8 +104,8 @@ MIT (see `LICENSE`).
 
 ## Українською
 
-Супровідний код до статті «Жорстка динамічна тензорна модель кіберрезильєнтності критичної інфраструктури:
-діагонально-неявне інтегрування та паралельні ансамблі сценаріїв» (І. Дорогий та ін., готується до друку).
+Супровідний код до статті «Жорстка динамічна тензорна модель кіберрезильєнтності критичної інфраструктури
+з діагонально-неявним інтегруванням і паралельними ансамблями сценаріїв» (Я. Дорогий, готується до друку).
 
 * `src/` — зв'язана модель (рівняння коливань енергосистеми IEEE 39-bus з регуляторами, модель поширення
   кіберкомпрометації з адаптивним захистом, тензор резильєнтності S розміром 3 критерії × 4 підсистеми),

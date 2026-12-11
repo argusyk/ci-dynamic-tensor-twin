@@ -286,30 +286,63 @@ save_both(draw_fill, "e5_fill_memory", figsize=(6.3, 2.6))
 
 def draw_rule(fig, lang, Lb):
     ax = fig.subplots(1, 1)
+    h_pts = []
     for lab, mk, col in ((0, "o", COLORS[0]), (1, "^", COLORS[1])):
         sel = yb == lab
-        ax.scatter(F[sel, 0], F[sel, 2], marker=mk, color=col, s=28,
-                   label=Lb["newton"] if lab == 0 else Lb["jfnk"])
+        h_pts.append(ax.scatter(F[sel, 0], F[sel, 2], marker=mk, color=col, s=28, zorder=3,
+                                label=Lb["newton"] if lab == 0 else Lb["jfnk"]))
     if (~cert).any():
-        ax.scatter(F_all[~cert, 0], F_all[~cert, 2], marker="s", facecolors="none", edgecolors="0.5", s=28,
-                   label=("обидва не завершено" if lang == "uk" else "both DNF (excluded)"))
-    for i in range(len(cfg)):
-        same_n = np.flatnonzero(cfg.N.values == cfg.N[i])
-        j = int(np.argsort(np.argsort(F_all[same_n, 2]))[list(same_n).index(i)])  # rank within the column
-        ax.annotate(f"k={cfg.k[i]}", (F_all[i, 0], F_all[i, 2]), fontsize=5.5,
-                    xytext=(6 if j % 2 == 0 else -22, -2), textcoords="offset points")
-    st = res_rules.get("stump(all features)", {}).get("rule_fitted_on_all")
-    if st and len(set(yb)) > 1:
-        f, t, sgn = fit_stump(F, yb, Tb)
-        if f == 0:
-            ax.axvline(t, color="k", ls="--", lw=0.8)
-        elif f == 2:
-            ax.axhline(t, color="k", ls="--", lw=0.8)
+        h_pts.append(ax.scatter(F_all[~cert, 0], F_all[~cert, 2], marker="s", facecolors="none",
+                                edgecolors="0.5", s=28, zorder=3,
+                                label=("обидва не завершено" if lang == "uk" else "both DNF (excluded)")))
+    # thresholds of the two stumps fitted on all certain configurations (drawn if the feature is on an axis)
+    dec = (lambda v: f"{v:.3f}".replace(".", ",")) if lang == "uk" else (lambda v: f"{v:.3f}")
+    feat_sym = {0: "lg $n$", 2: "lg $\\hat\\varphi$"}
+    h_thr, vlines = [], []
+    if len(set(yb)) > 1:
+        specs = [(slice(0, 2), [0, 1], "k", "-.", "поріг за (lg $n$, lg nnz/$n$)" if lang == "uk"
+                  else "stump on (lg $n$, lg nnz/$n$)"),
+                 (slice(None), [0, 1, 2, 3], "0.35", "--", "поріг за всіма ознаками" if lang == "uk"
+                  else "stump on all features")]
+        for cols, cmap, colr, ls, name in specs:
+            f, t, sgn = fit_stump(F[:, cols], yb, Tb)
+            fi = cmap[f]
+            if fi not in feat_sym:
+                continue
+            lab = f"{name}: {feat_sym[fi]} {'>' if sgn > 0 else '<'} {dec(t)}"
+            line = ax.axvline(t, color=colr, ls=ls, lw=0.9) if fi == 0 else ax.axhline(t, color=colr, ls=ls, lw=0.9)
+            if fi == 0:
+                vlines.append(t)
+            line.set_label(lab)
+            h_thr.append(line)
+    # point labels: beside each column (left of it if a vertical threshold line would cross them),
+    # stacked so that the labels of one column do not overlap
+    ylo, yhi = F_all[:, 2].min(), F_all[:, 2].max()
+    gap = 0.045 * (yhi - ylo)
+    for N_ in np.unique(cfg.N.values):
+        idx = np.flatnonzero(cfg.N.values == N_)
+        idx = idx[np.argsort(F_all[idx, 2])]
+        ylab = F_all[idx, 2].copy()
+        for a in range(1, len(ylab)):
+            ylab[a] = max(ylab[a], ylab[a - 1] + gap)
+        ylab -= max(0.0, (ylab[-1] - F_all[idx[-1], 2]) / 2)        # re-centre the stack
+        x0 = F_all[idx[0], 0]
+        left = any(x0 < v < x0 + 0.25 for v in vlines)
+        for a, i in enumerate(idx):
+            ax.annotate(f"k={cfg.k[i]}", xy=(F_all[i, 0], F_all[i, 2]),
+                        xytext=(F_all[i, 0] + (-0.05 if left else 0.05), ylab[a]),
+                        textcoords="data", fontsize=5.5, va="center", ha="right" if left else "left",
+                        arrowprops=dict(arrowstyle="-", lw=0.3, color="0.6", shrinkA=0, shrinkB=2))
     ax.set_xlim(F_all[:, 0].min() - 0.3, F_all[:, 0].max() + 0.3)
-    ax.set_xlabel("lg n")
-    ax.set_ylabel("lg (оцінка заповнення RCM)" if lang == "uk" else "lg (RCM fill estimate)")
-    ax.legend(fontsize=7, title=Lb["best"], title_fontsize=7)
+    ax.set_xlabel("lg $n$")
+    ax.set_ylabel("lg $\\hat\\varphi$ (оцінка заповнення RCM)" if lang == "uk"
+                  else "lg $\\hat\\varphi$ (RCM fill estimate)")
+    leg1 = ax.legend(handles=h_pts, fontsize=6.5, title=Lb["best"], title_fontsize=6.5, loc="upper left")
+    ax.add_artist(leg1)
+    if h_thr:
+        ax.legend(handles=h_thr, fontsize=6, loc="lower right",
+                  title=("JFNK(ILU), якщо:" if lang == "uk" else "JFNK(ILU) if:"), title_fontsize=6)
 
 
-save_both(draw_rule, "e5_switching_rule", figsize=(4.2, 3.2))
+save_both(draw_rule, "e5_switching_rule", figsize=(4.6, 3.4))
 print("E5b done")

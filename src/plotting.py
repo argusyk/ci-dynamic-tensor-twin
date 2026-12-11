@@ -116,7 +116,7 @@ L = {
         "adaptive_on": "адаптивний захист увімк.",
         "adaptive_off": "адаптивний захист вимк.",
         "static_orig": "вихідна $RS=R\\,T\\,V\\,P$",
-        "static_corr": "виправлена $RS=R\\,T\\,V\\,(1-P)$",
+        "static_corr": "скоригована $RS=R\\,T\\,V\\,(1-P)$",
         "protection_P": "захищеність $P$",
         "static_risk": "статичний ризик $RS$",
         "violation": "min$_{t,ij}$ $(s^1-s^2)$",

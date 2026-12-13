@@ -1,0 +1,4 @@
+# Store the Python sources byte-for-byte (no line-ending conversion). The companion D3 study
+# (ci-causal-defence-agents) records the sha256 of these files, so a clone must reproduce their exact bytes.
+src/*.py -text
+experiments/*.py -text

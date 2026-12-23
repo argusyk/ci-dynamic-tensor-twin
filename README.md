@@ -1,6 +1,6 @@
 # ci-dynamic-tensor-twin
 
-**Stiff dynamic tensor model of critical infrastructure cyber-resilience with diagonally implicit integration and parallel scenario ensembles** — companion code of the paper by I. Dorohyi (in preparation).
+**Stiff dynamic tensor model of critical infrastructure cyber-resilience with diagonally implicit integration and parallel scenario ensembles** — companion code of a published monograph chapter by I. Nazarova and I. Dorohyi ([doi:10.65237/27-2026-9](https://doi.org/10.65237/27-2026-9)) and of a paper by I. Dorohyi (in preparation); see [Citation](#citation).
 
 Code for the D1 experiments (E1–E6): a coupled power-grid / cyber-compromise / resilience-tensor model on
 the IEEE 39-bus system (+ water SCADA), own SDIRK/ESDIRK integrators with Newton and Jacobian-free
@@ -92,9 +92,18 @@ $PY experiments/write_parameters.py               # docs/parameters.md
 
 ## Citation
 
-If you use this code, please cite the paper (full reference to be added on publication):
-I. Dorohyi, "Stiff dynamic tensor model of critical infrastructure cyber-resilience with diagonally implicit
-integration and parallel scenario ensembles", manuscript in preparation, 2026.
+If you use this code, please cite:
+
+* **Solvers, their verification and comparison, the a-priori solver selection, parallel speed-up** (scripts `e1`, `e4`,
+  `e5`, `e6`; E1–E4 in the chapter):
+  I. Nazarova, I. Dorohyi, "Stiff implicit solvers for a dynamic tensor model of cyber-physical resilience: SDIRK4,
+  TR-BDF2 and Jacobian-free Newton–Krylov with a-priori selection", in: *Cross-disciplinary studies in science,
+  innovation and social development: Monograph*, vol. 27, Prague: Publishing house Education and Science s.r.o., 2026,
+  pp. 99–135. https://doi.org/10.65237/27-2026-9
+* **Risk model, monotonicity in protection, attack scenarios, risk ensembles** (scripts `e2`, `e3`, `e6`; E1–E3 in the
+  paper):
+  I. Dorohyi, "Dynamic cyber-physical risk assessment of critical infrastructure with protection-monotone resilience
+  tensors and attack-scenario ensembles", manuscript in preparation, 2026 (full reference to be added on publication).
 
 ## License
 
@@ -104,8 +113,16 @@ MIT (see `LICENSE`).
 
 ## Українською
 
-Супровідний код до статті «Жорстка динамічна тензорна модель кіберрезильєнтності критичної інфраструктури
-з діагонально-неявним інтегруванням і паралельними ансамблями сценаріїв» (Я. Дорогий, готується до друку).
+Супровідний код до двох праць:
+
+* розділ монографії (опубліковано): Nazarova I., Dorohyi I. Stiff implicit solvers for a dynamic tensor model of
+  cyber-physical resilience: SDIRK4, TR-BDF2 and Jacobian-free Newton–Krylov with a-priori selection //
+  Cross-disciplinary studies in science, innovation and social development : monograph. – Prague : Publishing house
+  Education and Science s.r.o., 2026. – Vol. 27. – P. 99–135. – DOI: 10.65237/27-2026-9;
+* стаття Я. Дорогого «Динамічне оцінювання кіберфізичного ризику критичної інфраструктури на основі монотонних за
+  захистом тензорів резильєнтності та ансамблів сценаріїв атак» (готується до друку).
+
+Склад репозиторію:
 
 * `src/` — зв'язана модель (рівняння коливань енергосистеми IEEE 39-bus з регуляторами, модель поширення
   кіберкомпрометації з адаптивним захистом, тензор резильєнтності S розміром 3 критерії × 4 підсистеми),

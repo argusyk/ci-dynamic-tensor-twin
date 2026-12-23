@@ -1,6 +1,6 @@
 # ci-dynamic-tensor-twin
 
-**Stiff dynamic tensor model of critical infrastructure cyber-resilience with diagonally implicit integration and parallel scenario ensembles** — companion code of a published monograph chapter by I. Nazarova and I. Dorohyi ([doi:10.65237/27-2026-9](https://doi.org/10.65237/27-2026-9)) and of a paper by I. Dorohyi (in preparation); see [Citation](#citation).
+**Stiff dynamic tensor model of critical infrastructure cyber-resilience with diagonally implicit integration and parallel scenario ensembles** — companion code of a published monograph chapter by I. Nazarova and I. Dorohyi ([doi:10.65237/27-2026-9](https://doi.org/10.65237/27-2026-9)) and of a paper by I. Dorohyi and I. Nazarova (in preparation); see [Citation](#citation).
 
 Code for the D1 experiments (E1–E6): a coupled power-grid / cyber-compromise / resilience-tensor model on
 the IEEE 39-bus system (+ water SCADA), own SDIRK/ESDIRK integrators with Newton and Jacobian-free
@@ -102,7 +102,7 @@ If you use this code, please cite:
   pp. 99–135. https://doi.org/10.65237/27-2026-9
 * **Risk model, monotonicity in protection, attack scenarios, risk ensembles** (scripts `e2`, `e3`, `e6`; E1–E3 in the
   paper):
-  I. Dorohyi, "Dynamic cyber-physical risk assessment of critical infrastructure with protection-monotone resilience
+  I. Dorohyi, I. Nazarova, "Dynamic cyber-physical risk assessment of critical infrastructure with protection-monotone resilience
   tensors and attack-scenario ensembles", manuscript in preparation, 2026 (full reference to be added on publication).
 
 ## License
@@ -119,7 +119,7 @@ MIT (see `LICENSE`).
   cyber-physical resilience: SDIRK4, TR-BDF2 and Jacobian-free Newton–Krylov with a-priori selection //
   Cross-disciplinary studies in science, innovation and social development : monograph. – Prague : Publishing house
   Education and Science s.r.o., 2026. – Vol. 27. – P. 99–135. – DOI: 10.65237/27-2026-9;
-* стаття Я. Дорогого «Динамічне оцінювання кіберфізичного ризику критичної інфраструктури на основі монотонних за
+* стаття Я. Дорогого та І. Назарової «Динамічне оцінювання кіберфізичного ризику критичної інфраструктури на основі монотонних за
   захистом тензорів резильєнтності та ансамблів сценаріїв атак» (готується до друку).
 
 Склад репозиторію:
